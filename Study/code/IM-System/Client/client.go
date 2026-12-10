@@ -59,6 +59,55 @@ func init() {
 	flag.IntVar(&serverPort, "port", 8888, "设置服务器端口(默认8888)")
 }
 
+// 查询当前用户
+func (c *Client) SelectUsers() {
+	sendMsg := "who\n"
+	_, err := c.conn.Write([]byte(sendMsg))
+	if err != nil {
+		fmt.Println("conn Write Eorr: ", err)
+		return
+	}
+}
+
+// 私聊模式
+func (c *Client) Private() {
+	var remoteName string
+	var chatMsg string
+
+	//先查询用户
+	c.SelectUsers()
+	fmt.Println(">>>>>请输入聊天用户名，exit退出")
+	fmt.Scanln(&remoteName)
+
+	//消息处理
+	for remoteName != "exit" {
+		fmt.Println(">>>>>请输入消息内容，exit退出")
+		fmt.Scanln(&chatMsg)
+
+		for chatMsg != "exit" {
+			//消息不为空则发送
+			if len(chatMsg) != 0 {
+				sendMsg := "to|" + remoteName + "|" + chatMsg + "\n"
+				_, err := c.conn.Write([]byte(sendMsg))
+				if err != nil {
+					fmt.Println("conn Write Eorr: ", err)
+					break
+				}
+			}
+
+			//重置chatMsg
+			chatMsg = ""
+			fmt.Println(">>>>>请输入消息内容，exit退出")
+			fmt.Scanln(&chatMsg)
+		}
+
+		//重置remoteName
+		remoteName = ""
+		fmt.Println(">>>>>请输入聊天用户名，exit退出")
+		fmt.Scanln(&remoteName)
+	}
+}
+
 // 公聊模式
 func (c *Client) PublicChat() {
 	fmt.Println(">>>>>请输入聊天内容，exit表示退出该模式")
@@ -124,11 +173,11 @@ func (c *Client) run() {
 		switch c.flag {
 		case 1:
 			//公聊
-			fmt.Println("公聊")
+			c.PublicChat()
 			break
 		case 2:
 			//私聊
-			fmt.Println("私聊")
+			c.Private()
 			break
 		case 3:
 			//更新用户名
