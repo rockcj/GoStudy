@@ -1,6 +1,11 @@
 package models
 
-import "gorm.io/gorm"
+import (
+	"fmt"
+	"ginchat/utils"
+
+	"gorm.io/gorm"
+)
 
 type UserBasic struct {
 	gorm.Model    //里面已经包含了id
@@ -20,4 +25,14 @@ type UserBasic struct {
 
 func (table *UserBasic) TableName() string {
 	return "userBasic"
+}
+
+func GetUserList() []*UserBasic {
+	// 用空切片：Find 会按实际行数填充。预分配 10 个 nil 元素容易误以为有 10 条数据。
+	var data []*UserBasic
+	utils.DB.Find(&data)
+	for _, v := range data {
+		fmt.Println(v)
+	}
+	return data
 }

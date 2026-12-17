@@ -17,5 +17,7 @@ func Init() *gin.Engine {
 
 	r.GET("/search", service.Search)
 
+	r.GET("/userlist", service.GetUserList)
+
 	return r
 }
