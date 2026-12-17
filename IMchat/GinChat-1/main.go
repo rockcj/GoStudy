@@ -15,7 +15,7 @@ func main() {
 	utils.InitRedis()
 	InitTimer()
 	r := router.Router()                  // router.Router()
-	r.Run(viper.GetString("port.server")) // listen and serve on 0.0.0.0:8080 (for windows "localhost:8080")
+	r.Run(viper.GetString("port.server")) // listen and serve on 0.0.0.0:8081 (for windows "localhost:8081")
 }
 
 //初始化定时器

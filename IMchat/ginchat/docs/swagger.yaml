@@ -1,0 +1,19 @@
+basePath: /
+host: localhost:8081
+info:
+  contact: {}
+  description: 即时通讯服务接口
+  title: GinChat API
+  version: "1.0"
+paths:
+  /user/getUserList:
+    get:
+      responses:
+        "200":
+          description: code","message"}
+          schema:
+            type: string
+      summary: 所有用户
+      tags:
+      - 用户模块
+swagger: "2.0"

@@ -1,8 +1,12 @@
 package router
 
 import (
-	"github.com/gin-gonic/gin"
 	"ginchat/service"
+
+	"github.com/gin-gonic/gin"
+	swaggerfiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
+	docs "ginchat/docs"     
 )
 
 func Init() *gin.Engine {
@@ -11,13 +15,16 @@ func Init() *gin.Engine {
 	r := gin.Default()         //gin.New() 是空的引擎；gin.Default() = New() + Logger + Recovery。
 	//以上那些都属于中间件
 
+	docs.SwaggerInfo.BasePath = ""
+	r.GET("/swagger/*any",ginSwagger.WrapHandler(swaggerfiles.Handler))
+
 	r.GET("/ping", service.Ping)
 
 	r.GET("/user/:id", service.GetUserById)
 
 	r.GET("/search", service.Search)
 
-	r.GET("/userlist", service.GetUserList)
+	r.GET("/userlist", service.GetUserList)  //获取用户列表
 
 	return r
 }

@@ -12,8 +12,15 @@ import (
 
 	"ginchat/router"
 	"ginchat/utils"
+
+	"github.com/spf13/viper"
 )
 
+// @title           GinChat API
+// @version         1.0
+// @description     即时通讯服务接口
+// @host            localhost:8081
+// @BasePath        /
 func main() {
 	// 顺序不能反：先把配置读进来，再用配置里的 dsn 连数据库
 	utils.InitConfig()
@@ -25,6 +32,7 @@ func main() {
 	defer utils.CloseDB()
 
 	r := router.Init()
+	r.Run(viper.GetString("port.server"))
 
 	srv := &http.Server{
 		Addr:    ":8080",
